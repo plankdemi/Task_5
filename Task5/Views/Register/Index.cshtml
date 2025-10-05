@@ -1,0 +1,84 @@
+﻿
+@model Task5.Models.User
+@{
+    ViewData["Title"] = "Register Page";
+}
+
+<div class="text-center">
+    <div class="d-flex flex-row">
+        <div class="w-100 d-flex flex-column justify-content-between">
+            <div class="text-start">
+                <img src="images/theApp.png" alt="" />
+            </div>
+
+            <div class="mx-auto">
+                <div class="p-4 my-2 text-start">
+                    <h3>Start your journey</h3>
+                    <h2>Signup in To The App</h2>
+                </div>
+                
+                <div class="text-danger mb-3"></div>
+
+                <form id="registerForm" method="post" asp-controller="Register" asp-action="Index">
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="name" name="Name" value="@Model?.Name" required />
+                        <label for="name">Full Name</label>
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" id="email" name="Email" value="@Model?.Email" required />
+                        <label for="email">E-mail</label>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control" id="password" name="Password" required />
+                        <label for="password">Password</label>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control" id="repeatpassword" required />
+                        <label for="repeatpassword">Repeat Password</label>
+                        <div id="passwordHelp" class="invalid-feedback">
+                            Passwords do not match.
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Register</button>
+                </form>
+
+                <script>
+                    document.getElementById("registerForm").addEventListener("submit", function (e) {
+                        const pw = document.getElementById("password");
+                        const rpw = document.getElementById("repeatpassword");
+                        rpw.classList.remove("is-invalid");
+
+                        if (pw.value !== rpw.value) {
+                            e.preventDefault();
+                            rpw.classList.add("is-invalid");
+                            rpw.focus();
+                        }
+                    });
+                </script>
+
+            </div>
+
+            <div class="d-flex flex-row justify-content-between px-4">
+                <div class="d-flex flex-row">
+                    <p class="px-1">Already have an account?</p>
+                    <a class="px-1" href="~/Login">Sign in</a>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <img src="/images/bg1.png" alt="" class="img-fluid" />
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
